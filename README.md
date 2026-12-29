@@ -1,8 +1,10 @@
-# vrinda.space — static site
+# vrinda-portfolio — static site
+
+**Live:** https://vrindasaluja18.github.io/vrinda-portfolio/
 
 A plain, no-build static site (HTML + CSS + KaTeX from a CDN). No framework, no `npm install`,
-no domain required. Deploys free on Vercel as `something.vercel.app`, then you point
-`vrinda.space` at it later.
+no domain required. Served by GitHub Pages from the `gh-pages` branch; the same files deploy to
+Vercel unchanged, and `vrinda.space` can be attached later.
 
 ```
 index.html                    home
