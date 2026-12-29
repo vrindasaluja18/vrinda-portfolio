@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open source — Vrinda</title>
+  <meta name="description" content="Open-source contributions by Vrinda: Drake (merged), Tianshou (merged), Jittor (adopted), LeRobot (open). The maths, the numbers, and the diff.">
+  <meta name="theme-color" content="#fbfcfd">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><b>V</b>rinda</a>
+      <nav class="nav">
+        <a href="../projects/">Projects</a>
+        <a href="../open-source/">Open Source</a>
+        <a href="../essays/">Essays</a>
+        <a href="../reading/">Reading</a>
+        <a class="nav-cta" href="../assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" style="padding-bottom:10px;">
+      <p class="kicker">Open source</p>
+      <h1 style="font-size:clamp(1.9rem,4.8vw,2.8rem);">Fixing the maths, not the label.</h1>
+      <p class="lede">
+        I look for code that disagrees with its own mathematics, then make the two agree — with
+        a test that would have caught it. Two merged upstream PRs, one adopted into a refactor,
+        one under review.
+      </p>
+    </section>
+
+    <section class="wrap reveal">
+      <div class="stats" style="margin-top:0;">
+        <div class="stat"><div class="n"><span data-count="2">0</span></div><div class="l">merged upstream</div></div>
+        <div class="stat"><div class="n"><span data-count="1">0</span></div><div class="l">adopted into a refactor</div></div>
+        <div class="stat"><div class="n"><span data-count="1">0</span></div><div class="l">open, review pending</div></div>
+        <div class="stat"><div class="n"><span data-count="41">0</span></div><div class="l">regression tests added (Drake)</div></div>
+      </div>
+    </section>
+
+    <section class="wrap reveal">
+      <h2><span class="num">01</span>Contributions</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <h3>Drake <span class="pill merged">merged</span></h3>
+          <div class="tl-meta">RobotLocomotion · PR #25392 · Dec 2026 ·
+            <a href="https://github.com/RobotLocomotion/drake/pull/25392" target="_blank" rel="noopener">pull/25392</a></div>
+          <p>
+            The reduced Sylvester step was dense: it formed Kronecker products and factorised them,
+            O(n⁴). Replaced it with block forward substitution over the real Schur form, O(n³).
+            Maintainer-timed at <strong>7.84×</strong> and <strong>7.26×</strong> on a 640-state input,
+            with <strong>41 regression tests</strong> pinning the result.
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <h3>Tianshou <span class="pill merged">merged</span></h3>
+          <div class="tl-meta">thu-ml · PR #1316 · Nov 2026 ·
+            <a href="https://github.com/thu-ml/tianshou/pull/1316" target="_blank" rel="noopener">pull/1316</a></div>
+          <p>
+            A silent CQL sampling bug: with the default <code>min_action = -1</code>, the sampler called
+            <code>uniform_(-1, -1)</code>, so every “random” action was the same corner point. Fixed the
+            range; the d = 17 regulator return went from <strong>0.77 ± 0.13</strong> to
+            <strong>0.97 ± 0.004</strong>, net <strong>−23 lines</strong>.
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <h3>Jittor <span class="pill adopted">adopted</span></h3>
+          <div class="tl-meta">PR #18033 · adopted into the 2.0 refactor as <code>8224841d4</code> ·
+            <a href="https://github.com/Jittor/jittor/pull/18033" target="_blank" rel="noopener">pull/18033</a></div>
+          <p>
+            Ported the Total Coding Rate anti-collapse loss from EMP-SSL using only Jittor’s existing
+            operators — no new kernel, no new dependency. It was adopted into the 2.0 refactor.
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <h3>LeRobot <span class="pill open">open</span></h3>
+          <div class="tl-meta">HuggingFace · PR #4945 · review pending ·
+            <a href="https://github.com/huggingface/lerobot/pull/4945" target="_blank" rel="noopener">pull/4945</a></div>
+          <p>
+            Added the exact VJP path for RTC guidance after finding the denoiser was evaluated before
+            <code>x_t</code> entered autograd. The PR replaces the detached path with a differentiable
+            one, so the guidance gradient is the real one.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal">
+      <h2><span class="num">02</span>How I choose a contribution</h2>
+      <p>Three patterns, in order of how often they pay off:</p>
+      <ul class="plain">
+        <li><span class="name">Code disagrees with the maths</span> — <span class="desc">the implementation says one thing, the derivation another; make them agree and add the test that would have caught it.</span></li>
+        <li><span class="name">A mathematical property buys speed</span> — <span class="desc">structure the algorithm to exploit it (Schur form, sparsity, symmetry) instead of micro-optimising.</span></li>
+        <li><span class="name">A computation nobody reads</span> — <span class="desc">work whose result no consumer uses; delete it, or make it feed the thing that needed it.</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap reveal">
+      <h2><span class="num">03</span>Elsewhere</h2>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/vrindasaluja18" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="../assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="mailto:salujavrinda018@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/vrinda-saluja-rl/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span data-year>2026</span> Vrinda · Delhi NCR, India</span>
+    <span class="socials">
+      <a href="https://github.com/vrindasaluja18" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vrinda-saluja-rl/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:salujavrinda018@gmail.com">Email</a>
+      <a href="../assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </span>
+  </footer>
+  <script defer src="../assets/site.js?v=2"></script>
+</body>
+</html>

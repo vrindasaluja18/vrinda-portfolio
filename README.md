@@ -7,14 +7,30 @@ no domain required. Served by GitHub Pages from the `gh-pages` branch; the same 
 Vercel unchanged, and `vrinda.space` can be attached later.
 
 ```
-index.html                    home
+index.html                    home (hero, stats, open source, contact)
+open-source/index.html        merged / adopted / open contributions
 projects/index.html           all projects
 projects/spectral-floor.html  one-page explanation (KaTeX math)
+projects/photon-ring.html     photon-ring page with the repo's GIFs
 essays/index.html             essays
 reading/index.html            reading list (KaTeX math)
 assets/style.css              the whole design
+assets/site.js                reveal, counters, copy-email, nav
+assets/favicon.svg            the V mark
+assets/Vrinda-Saluja-Resume.pdf
 vercel.json                   clean URLs
 ```
+
+## Brand surface
+
+- Name, availability line, resume, GitHub, LinkedIn and email are in the hero, the contact
+  section and the footer.
+- Open source is a first-class page: Drake (merged), Tianshou (merged), Jittor (adopted),
+  LeRobot (open), with the numbers and the links.
+- Motion is progressive: scroll reveals, count-up stats, a drifting hero glow, an orbiting
+  monogram, hover lift, and a scroll-progress bar. `prefers-reduced-motion` turns all of it off.
+- Update the copy in `index.html` and `open-source/index.html`; the rest is one stylesheet.
+
 
 ## Preview locally (no installs)
 

@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vrinda — measure before you model</title>
-  <meta name="description" content="Vrinda. I measure the shape of a time series before I model it: delay embedding, Koopman spectra, information-theoretic floors, and the memory a sequence model actually needs. Everything on CPU, in 8 GB.">
-  <link rel="stylesheet" href="assets/style.css">
+  <title>Vrinda — measure the shape of a time series before you model it</title>
+  <meta name="description" content="Vrinda. ML researcher working on sequence-model memory: how much of the past a model keeps, and how little it needs. Open source in Drake, Tianshou, Jittor, LeRobot. Open to a 6-month research fellowship in Bengaluru.">
+  <meta name="theme-color" content="#fbfcfd">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vrinda — measure the shape of a time series before you model it">
+  <meta property="og:description" content="ML research that fits in 8 GB. Sequence-model memory, dynamical systems, open source in Drake, Tianshou, Jittor, LeRobot.">
+  <meta property="og:url" content="https://vrindasaluja18.github.io/vrinda-portfolio/">
+  <link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
   <header class="topbar">
@@ -13,29 +19,64 @@
       <a class="brand" href="./"><b>V</b>rinda</a>
       <nav class="nav">
         <a href="projects/">Projects</a>
+        <a href="open-source/">Open Source</a>
         <a href="essays/">Essays</a>
         <a href="reading/">Reading</a>
+        <a class="nav-cta" href="assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero wrap">
-      <p class="kicker">ML research · 8 GB of RAM</p>
-      <h1>I measure the shape of a time series before I model it.</h1>
-      <p class="lede">
-        Most modelling starts from a label — “Markov”, “low-rank”, “Euclidean” — and picks
-        a model family from it. I do the opposite: measure the data’s invariants (delay
-        dimension, Hankel rank, Koopman spectrum, canonical correlations, Betti numbers,
-        power spectrum) and let them choose the smallest model that can represent it.
-      </p>
-      <p class="sub">
-        Everything runs on a laptop CPU in about 8&nbsp;GB. Nothing is trained unless it has to be.
-        Every result carries the caveat next to it.
-      </p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">ML research · 8 GB of RAM</p>
+          <h1>I measure the <span class="grad">shape</span> of a time series before I model it.</h1>
+          <p class="lede">
+            Most modelling starts from a label — “Markov”, “low-rank”, “Euclidean” — and picks a
+            model family from it. I do the opposite: measure the data’s invariants (delay dimension,
+            Hankel rank, Koopman spectrum, canonical correlations, Betti numbers, power spectrum)
+            and let them choose the smallest model that can represent it.
+          </p>
+          <p class="availability"><span class="dot"></span> Open to a 6-month research fellowship · Bengaluru</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+            <a class="btn" href="https://github.com/vrindasaluja18" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/vrinda-saluja-rl/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="mailto:salujavrinda018@gmail.com">Email</a>
+          </div>
+          <p class="sub" style="margin-top:14px;">
+            Everything runs on a laptop CPU in about 8 GB. Nothing is trained unless it has to be.
+            Every result carries the caveat next to it.
+          </p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="110" r="92" fill="none" stroke="#e3e8ee" stroke-width="1.5" stroke-dasharray="3 8">
+              <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="70s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="110" cy="110" r="64" fill="none" stroke="#2b6a6a" stroke-width="1.5" opacity="0.55"/>
+            <text x="110" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="66" fill="#17202a">V</text>
+            <circle r="5" fill="#b4553a">
+              <animateMotion dur="12s" repeatCount="indefinite" path="M110,46 A64,64 0 1,1 109.9,46"/>
+            </circle>
+            <circle r="3" fill="#6a5acd" opacity="0.8">
+              <animateMotion dur="19s" repeatCount="indefinite" path="M110,18 A92,92 0 1,0 109.9,18"/>
+            </circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="n"><span data-count="3">0</span></div><div class="l">upstream PRs merged / adopted</div></div>
+        <div class="stat"><div class="n"><span data-count="7.84" data-decimals="2" data-suffix="×">0</span></div><div class="l">Drake speedup, 640-state input</div></div>
+        <div class="stat"><div class="n"><span data-count="41">0</span></div><div class="l">Drake regression tests</div></div>
+        <div class="stat"><div class="n"><span data-count="8" data-suffix=" GB">0</span></div><div class="l">the budget everything fits in</div></div>
+      </div>
     </section>
 
-    <section class="wrap" aria-label="Delay embedding, animated">
+    <section class="wrap reveal" aria-label="Delay embedding, animated">
       <h2><span class="num">00</span>What “shape” means, in one animation</h2>
       <div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;">
         <svg viewBox="0 0 720 240" width="100%" role="img"
@@ -73,7 +114,7 @@
       </p>
     </section>
 
-    <section class="wrap">
+    <section class="wrap reveal">
       <h2><span class="num">01</span>Selected work</h2>
       <div class="cards two">
         <a class="card" href="projects/photon-ring.html">
@@ -96,14 +137,39 @@
           <h3>luna</h3>
           <p>CPU SLAM, mapping, Morse-topology planning and MPC in C++17 — Eigen as the only dependency, ~10&nbsp;MB resident.</p>
         </a>
+        <a class="card" href="projects/#vpden">
+          <h3>vpden</h3>
+          <p>Volume-preserving hidden-state transitions and the Markov property at smaller delay-embedding dimension. A hypothesis under test.</p>
+        </a>
       </div>
     </section>
 
-    <section class="wrap">
-      <h2><span class="num">02</span>The idea in one line</h2>
-      <blockquote>
-        The shape tells you the model class. You don’t guess. You compute. Then you build.
-      </blockquote>
+    <section class="wrap reveal">
+      <h2><span class="num">02</span>Open source</h2>
+      <div class="cards two">
+        <a class="card" href="https://github.com/RobotLocomotion/drake/pull/25392" target="_blank" rel="noopener">
+          <h3>Drake <span class="pill merged">merged</span></h3>
+          <p>Reduced Sylvester step O(n⁴) → O(n³) by block forward substitution over the real Schur form. 7.84× on a 640-state input; 41 regression tests.</p>
+        </a>
+        <a class="card" href="https://github.com/thu-ml/tianshou/pull/1316" target="_blank" rel="noopener">
+          <h3>Tianshou <span class="pill merged">merged</span></h3>
+          <p>Fixed a silent CQL sampling bug: the default sampler drew every “random” action from one corner. Regulator return 0.77 → 0.97; −23 lines.</p>
+        </a>
+        <a class="card" href="https://github.com/Jittor/jittor/pull/18033" target="_blank" rel="noopener">
+          <h3>Jittor <span class="pill adopted">adopted</span></h3>
+          <p>Ported the Total Coding Rate anti-collapse loss from EMP-SSL using only existing operators; adopted into the 2.0 refactor as <code>8224841d4</code>.</p>
+        </a>
+        <a class="card" href="https://github.com/huggingface/lerobot/pull/4945" target="_blank" rel="noopener">
+          <h3>LeRobot <span class="pill open">open</span></h3>
+          <p>Added the exact VJP path for RTC guidance after finding the denoiser was evaluated before <code>x_t</code> entered autograd.</p>
+        </a>
+      </div>
+      <p class="sub" style="margin-top:14px;"><a href="open-source/">All open source, with the numbers →</a></p>
+    </section>
+
+    <section class="wrap reveal">
+      <h2><span class="num">03</span>The idea in one line</h2>
+      <blockquote>The shape tells you the model class. You don’t guess. You compute. Then you build.</blockquote>
       <p class="sub">
         This is the thread through <a href="projects/#eidos">eidos</a>,
         <a href="projects/spectral-floor.html">spectral-floor</a>,
@@ -113,8 +179,23 @@
       </p>
     </section>
 
-    <section class="wrap">
-      <h2><span class="num">03</span>Everything</h2>
+    <section class="wrap reveal">
+      <h2><span class="num">04</span>Toolbox</h2>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">C++17</span><span class="chip">PyTorch</span>
+        <span class="chip">Jittor</span><span class="chip">NumPy / SciPy</span><span class="chip">scikit-learn</span>
+        <span class="chip">LSTM / Transformer / RWKV / Mamba</span><span class="chip">diffusion · flow matching</span>
+        <span class="chip">self-supervised learning</span><span class="chip">reinforcement learning</span>
+        <span class="chip">reservoir computing</span><span class="chip">autodiff · VJP</span>
+        <span class="chip">information theory</span><span class="chip">Takens delay embedding</span>
+        <span class="chip">POMDPs · Bayes / Kalman</span><span class="chip">persistent homology</span>
+        <span class="chip">hypothesis testing</span><span class="chip">SLAM · occupancy mapping · MPC</span>
+        <span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">CMake</span><span class="chip">Linux</span>
+      </div>
+    </section>
+
+    <section class="wrap reveal">
+      <h2><span class="num">05</span>Everything</h2>
       <ul class="plain">
         <li><span class="name">photon-ring-integrators</span> — <span class="desc">black-hole images as one map; folds and ray differentials</span></li>
         <li><span class="name">eidos</span> — <span class="desc">invariants → model-class recommendation</span></li>
@@ -128,16 +209,40 @@
         <li><span class="name">hack_the_brain</span> — <span class="desc">Wilson–Cowan dynamics and manifold geometry (Rust)</span></li>
         <li><span class="name">eeg-preictal-esn</span> — <span class="desc">Takens + reservoir on one EEG channel</span></li>
       </ul>
-      <p class="sub" style="margin-top:18px;">
-        <a href="projects/">All projects →</a>
-      </p>
+      <p class="sub" style="margin-top:18px;"><a href="projects/">All projects →</a></p>
+    </section>
+
+    <section class="wrap reveal" id="contact">
+      <h2><span class="num">06</span>Contact</h2>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:salujavrinda018@gmail.com">
+          <span class="k">Email</span><span class="v">salujavrinda018@gmail.com</span>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/vrinda-saluja-rl/" target="_blank" rel="noopener">
+          <span class="k">LinkedIn</span><span class="v">vrinda-saluja-rl</span>
+        </a>
+        <a class="contact-card" href="https://github.com/vrindasaluja18" target="_blank" rel="noopener">
+          <span class="k">GitHub</span><span class="v">vrindasaluja18</span>
+        </a>
+        <a class="contact-card" href="assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">
+          <span class="k">Resume</span><span class="v">PDF · one page</span>
+        </a>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn" data-copy="salujavrinda018@gmail.com">Copy email</button>
+      </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <span>© <span id="y">2026</span> Vrinda · <a href="https://github.com/vrindasaluja18">GitHub</a></span>
-    <span>Measurement first.</span>
+    <span>© <span data-year>2026</span> Vrinda · Delhi NCR, India</span>
+    <span class="socials">
+      <a href="https://github.com/vrindasaluja18" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vrinda-saluja-rl/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:salujavrinda018@gmail.com">Email</a>
+      <a href="assets/Vrinda-Saluja-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </span>
   </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script defer src="assets/site.js?v=2"></script>
 </body>
 </html>
