@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Vrinda</title>
+  <meta name="description" content="Projects by Vrinda: measuring the invariants of time series, sequence-model memory, sampling-rate floors, CPU robotics, and inference in 8 GB.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><b>V</b>rinda</a>
+      <nav class="nav">
+        <a href="../projects/">Projects</a>
+        <a href="../essays/">Essays</a>
+        <a href="../reading/">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" style="padding-bottom:10px;">
+      <p class="kicker">Projects</p>
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);">Ten projects, one question.</h1>
+      <p class="lede">How much of the past does the future actually need — and of what kind?</p>
+    </section>
+
+    <section class="wrap prose">
+      <h2>Newest</h2>
+      <h3 id="photon-ring">photon-ring-integrators <span class="badge">new</span></h3>
+      <p>
+        Ray-tracing a black hole as one map instead of a million photons. Study the derivative of
+        \(\theta \mapsto \beta(\theta)\): it carries a pixel’s footprint, and its sign changes are
+        where the image folds. Includes an injectivity audit, and a week-1 hypothesis that was
+        falsified and kept.
+      </p>
+      <a href="../projects/photon-ring.html">
+        <img src="../assets/img/bundle.gif" alt="ray bundle fanning out and folding"
+             style="width:100%;border:1px solid var(--line);border-radius:10px;background:#0b0f14;">
+      </a>
+      <p style="margin-top:14px;">
+        <a href="../projects/photon-ring.html">Animated explainer →</a> &nbsp;·&nbsp;
+        <a href="https://github.com/vrindasaluja18/photon-ring-integrators">Repository →</a>
+      </p>
+
+      <h2>The measurement core</h2>
+
+      <h3 id="eidos">eidos</h3>
+      <p>
+        Measure the shape of a time series, then name the least-structured model class it needs.
+        Invariants: average mutual information and false nearest neighbours (delay embedding),
+        Hankel effective rank, DMD/Koopman eigenvalues, past–future canonical correlations with a
+        block-permutation test, long-range autocorrelation, and Betti numbers of the delay cloud.
+        Closed-form on numpy/scipy; nothing is trained.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/eidos">github.com/vrindasaluja18/eidos →</a></p>
+
+      <h3>spectral-floor <span class="badge">paper</span></h3>
+      <p>
+        A computable information-theoretic floor on the temporal sampling rate a world model needs,
+        derived from the power spectrum before any training (Kolmogorov–Szegő on the aliased spectrum).
+        On a long-memory AR(1) process a best-in-class linear predictor lands within 11% of the floor at
+        every stride; miss the spectral symmetry and the floor reads 46% low.
+        <a href="../projects/spectral-floor.html">Read the one-page explanation →</a>
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/spectral-floor">github.com/vrindasaluja18/spectral-floor →</a></p>
+
+      <h3 id="credence">credence</h3>
+      <p>
+        An agent searches a map for a hidden object with a noisy sensor. The Bayes-optimal memory is a
+        belief map, computed exactly. Sequence models (LSTM, Transformer, RWKV, Mamba, and a delay-embedding
+        MLP as the classical null) are trained on the stream, and the question is whether the
+        <em>kind</em> of memory — decaying, dense recurrence, or lag-addressable — decides how faithful the
+        internal belief is. Preregistered, with exact Bayes/Kalman baselines and permutation tests.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/credence">github.com/vrindasaluja18/credence →</a></p>
+
+      <h3 id="vpden">vpden</h3>
+      <p>
+        A hypothesis under test: volume-preserving hidden-state transitions restore the Markov property
+        at a smaller delay-embedding dimension than contracting GRU/LSTM/Transformer states, because
+        they do not throw away older lags. Unit-determinant maps (orthogonal linear, additive coupling),
+        with the Jacobian determinant checked numerically. Stated as a hypothesis, not a result.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/vpden">github.com/vrindasaluja18/vpden →</a></p>
+
+      <h2>Applications</h2>
+
+      <h3 id="homeo">homeo</h3>
+      <p>
+        Let the dynamics tell you the dimension and the shape, then use that to stop an encoder from
+        collapsing. On a two-torus traced by six muscle lengths: a Hankel matrix has a sharp rank-4 gap,
+        DMD returns the frequencies to five digits, persistent homology gives Betti numbers (1, 2, 1),
+        and VICReg’s variance/covariance terms cannot tell a ring from Gaussian noise. One synthetic
+        system, a linear encoder, three seeds — a mechanism with numbers, not a claim about real training.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/homeo">github.com/vrindasaluja18/homeo →</a></p>
+
+      <h3 id="doom_esn">doom_esn</h3>
+      <p>
+        How little memory does a Doom agent need? On <code>VizdoomTakeCover</code>, a 48-byte 8-bit state
+        matches a 1600-byte reservoir (237 vs 238), and the reservoir does no better than a
+        uniform-random policy (244). The caveat is the point: TakeCover rewards the current frame, so a
+        delay line carries the whole signal. The contribution is the method — a probe that measures
+        memory directly instead of inferring it from noisy return.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/doom_esn">github.com/vrindasaluja18/doom_esn →</a></p>
+
+      <h3 id="eeg">eeg-preictal-esn</h3>
+      <p>
+        Takens delay embedding → echo-state network → ridge readout, on a single scalar EEG channel,
+        to look for the preictal transition. A methodological prototype, not a validated clinical
+        system — treat every metric as illustrative.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/eeg-preictal-esn">github.com/vrindasaluja18/eeg-preictal-esn →</a></p>
+
+      <h2>Systems</h2>
+
+      <h3 id="ridge">ridge</h3>
+      <p>
+        What it actually costs to run a coding model in 8 GB: AVX-512 kernels, a cost model, and
+        measurements of where the design lands. The SSD cannot sit in the token path (0.177 GB/s ⇒
+        ~17 s/token); quantization buys residency, not speed; narrower weights are not faster
+        (2-bit ternary 0.112 ns/weight vs int8 0.035 ns).
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/ridge">github.com/vrindasaluja18/ridge →</a></p>
+
+      <h2>Robotics &amp; neuroscience</h2>
+
+      <h3 id="luna">luna</h3>
+      <p>
+        A CPU-only SLAM and navigation stack: FAST/BRIEF/KLT visual frontend, fixed-lag pose graph,
+        occupancy mapping, Morse-topology corridor planning, and bicycle-model MPC with chance
+        constraints. C++17, Eigen as the only dependency, ~10&nbsp;MB resident on 8&nbsp;GB and 4 cores.
+        <a href="https://vrindasaluja18.github.io/luna/">Read the essay →</a>
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/luna">github.com/vrindasaluja18/luna →</a></p>
+
+      <h3 id="hack_the_brain">hack_the_brain</h3>
+      <p>
+        A reproducible Rust laboratory for Wilson–Cowan population dynamics and the geometry of
+        low-dimensional neural activity: bifurcation and invariant manifolds, PCA/participation ratio,
+        diffusion maps and Isomap, Vietoris–Rips H0/H1, DMD/SINDy, and principal angles between
+        subspaces — with a falsification checklist.
+      </p>
+      <p><a href="https://github.com/vrindasaluja18/hack_the_brain">github.com/vrindasaluja18/hack_the_brain →</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="y">2026</span> Vrinda · <a href="https://github.com/vrindasaluja18">GitHub</a></span>
+    <span><a href="../">Home</a></span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/math.js"></script>
+</body>
+</html>

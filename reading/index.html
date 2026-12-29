@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading — Vrinda</title>
+  <meta name="description" content="A reading list for measuring the dynamics of a time series and choosing a model class: delay embedding, Koopman, information theory, state-space models, TDA, and rigorous statistics.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><b>V</b>rinda</a>
+      <nav class="nav">
+        <a href="../projects/">Projects</a>
+        <a href="../essays/">Essays</a>
+        <a href="../reading/">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <section class="hero" style="padding-bottom:8px;">
+      <p class="kicker">Reading</p>
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);">The books under the projects.</h1>
+      <p class="lede">Ordered so each tier only needs the ones above it. Read the failure case first.</p>
+    </section>
+
+    <h2>Tier 0 — the spine</h2>
+    <ul>
+      <li><strong>Kantz &amp; Schreiber, <em>Nonlinear Time Series Analysis</em></strong> — delay embedding, MI, false nearest neighbours, surrogates. Backbone of <a href="../projects/#eidos">eidos</a> and <a href="../projects/#eeg">eeg</a>.</li>
+      <li><strong>Brockwell &amp; Davis, <em>Time Series: Theory and Methods</em></strong>, Ch. 5 — linear prediction and the Kolmogorov–Szegő formula. The floor in <a href="../projects/spectral-floor.html">spectral-floor</a>.</li>
+      <li><strong>Cover &amp; Thomas, <em>Elements of Information Theory</em></strong> — entropy rate, sufficient statistics.</li>
+      <li><strong>Kutz, Brunton, Brunton &amp; Proctor, <em>Dynamic Mode Decomposition</em></strong> — DMD/Koopman in <a href="../projects/#eidos">eidos</a>, <a href="../projects/#homeo">homeo</a>.</li>
+      <li><strong>Edelsbrunner &amp; Harer, <em>Computational Topology</em></strong> — persistent homology and Betti numbers in <a href="../projects/#eidos">eidos</a>, <a href="../projects/#homeo">homeo</a>.</li>
+    </ul>
+
+    <h2>Tier 1 — delay embedding</h2>
+    <p>
+      Takens (1981); Packard–Crutchfield–Farmer–Shaw (1980); Sauer–Yorke–Casdagli, “Embedology” (1991);
+      Fraser &amp; Swinney (1986) for \(\tau\); Kennel–Brown–Abarbanel (1992) for \(m\).
+
+      Read the hypotheses precisely: generic observation, \(m \ge 2d+1\), and — for a driven agent — Stark (1999) on input–output systems.
+    </p>
+
+    <h2>Tier 2 — Koopman and spectral</h2>
+    <p>
+      Mezić (2005); Rowley et al. (2009); Schmid (2010); Tu et al. (2014);
+      Williams–Kevrekidis–Rowley (2015, extended DMD); Brunton–Proctor–Kutz (2016, SINDy).
+    </p>
+
+    <h2>Tier 3 — Markov order and sufficient statistics</h2>
+    <p>
+      Littman–Sutton–Singh (2002) and Singh–James–Rudary (2004) on predictive state representations;
+      Shalizi &amp; Crutchfield (2001), “Computational mechanics” (causal states);
+      Hotelling (1936) on canonical correlation. This is the theory under the “how many past frames”
+      test in <a href="../projects/#eidos">eidos</a> and the belief map in <a href="../projects/#credence">credence</a>.
+    </p>
+
+    <h2>Tier 4 — reservoir computing</h2>
+    <p>
+      Jaeger (2001) and Jaeger &amp; Haas (2004); Maass–Natschläger–Markram (2002);
+      Lukoševičius &amp; Jaeger (2009) and the practical guide (2012);
+      Yildiz–Jaeger–Kiebel (2012), “Re-visiting the echo state property.”
+    </p>
+
+    <h2>Tier 5 — state-space models and memory structure</h2>
+    <p>
+      HiPPO (2020) → S4 (2021) → Mamba (2023); Katharopoulos et al. (2020), “Transformers are RNNs”;
+      RWKV (2023). Then the counter-literature you must cite: Merrill–Petty–Sabharwal,
+      “The Illusion of State in State-Space Models” (ICML 2024); Liu et al., “Transformers Learn
+      Shortcuts to Automata”; Jelassi et al., “Repeat After Me.”
+      For the volume-preserving tools: NICE (2014), normalizing flows (2015), Neural ODEs (2018),
+      and unitary RNNs (Arjovsky et al. 2016; Wisdom et al. 2016).
+    </p>
+
+    <h2>Tier 6 — JEPA and collapse</h2>
+    <p>
+      LeCun (2022), “A path towards autonomous machine intelligence”; I-JEPA (2023); V-JEPA (2024);
+      VICReg (2022); Barlow Twins (2021); BYOL (2020); “Understanding dimensional collapse” (2022).
+    </p>
+
+    <h2>Tier 7 — statistics, so you do not fool yourself</h2>
+    <p>
+      Phipson &amp; Smyth (2010); Holm (1979); Benjamini–Hochberg (1995);
+      Armitage–McPherson–Rowe (1969); Simmons–Nelson–Simonsohn (2011);
+      Nosek et al. (2018); Gelman &amp; Loken (2013). Reuse the <code>rigorous_validation</code>
+      module from <a href="../projects/#credence">credence</a>.
+    </p>
+
+    <hr class="rule" style="margin-top:34px;">
+    <p class="sub" style="margin-top:20px;">
+      The per-project, arXiv-checked reading list for spectral-floor lives in the repo:
+      <a href="https://github.com/vrindasaluja18/spectral-floor/blob/main/docs/reading-list-option-a.md">docs/reading-list-option-a.md →</a>
+    </p>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="y">2026</span> Vrinda</span>
+    <span><a href="../">Home</a></span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/math.js"></script>
+</body>
+</html>

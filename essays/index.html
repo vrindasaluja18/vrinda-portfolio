@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essays — Vrinda</title>
+  <meta name="description" content="Explanations of the projects: sampling-rate floors for world models, memory in sequence models, the shape of a time series, and CPU robotics.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><b>V</b>rinda</a>
+      <nav class="nav">
+        <a href="../projects/">Projects</a>
+        <a href="../essays/">Essays</a>
+        <a href="../reading/">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" style="padding-bottom:8px;">
+      <p class="kicker">Essays</p>
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);">Explaining the work, plainly.</h1>
+      <p class="lede">Each piece states the problem, the invariant, the number, and the thing it does not show.</p>
+    </section>
+
+    <section class="wrap">
+      <ul class="plain">
+        <li>
+          <span class="name">Ray-trace the map, not the photons</span>
+          <div class="desc">
+            A black-hole image is one map \(\theta \mapsto \beta(\theta)\). Its derivative carries the
+            pixel footprint; its sign changes are folds. With animated \(\det J\), the falsified
+            symplectic hypothesis, and the trap that cost a day.
+            <a href="../projects/photon-ring.html">Read →</a>
+          </div>
+        </li>
+        <li>
+          <span class="name">Luna: SLAM, topology and planning on a CPU</span>
+          <div class="desc">
+            The full essay for the <a href="../projects/#luna">luna</a> stack — perception, pose graph,
+            Morse corridor planning, MPC — and why it fits in ~10 MB.
+            <a href="https://vrindasaluja18.github.io/luna/">Read →</a>
+          </div>
+        </li>
+        <li>
+          <span class="name">How fast must a world model look?</span>
+          <div class="desc">
+            The sampling-rate floor from the power spectrum, and its honest linear-only caveat.
+            <a href="../projects/spectral-floor.html">Read →</a>
+          </div>
+        </li>
+        <li>
+          <span class="name">Is it memory, or just nonlinearity?</span>
+          <div class="desc">
+            What a 48-byte state buys on Doom, and why the reservoir’s win is a null.
+            <a href="https://github.com/vrindasaluja18/doom_esn">Code →</a>
+          </div>
+        </li>
+        <li>
+          <span class="name">The shape tells you the model class</span>
+          <div class="desc">
+            Delay embedding, Hankel rank, Koopman modes, canonical correlations, Betti numbers —
+            measured, then turned into a recommendation.
+            <a href="https://github.com/vrindasaluja18/eidos">Code →</a>
+          </div>
+        </li>
+      </ul>
+      <p class="sub" style="margin-top:20px;">
+        Longer write-ups (credence, vpden, homeo) are in progress. The point of each is the
+        failure mode on the first screen, not the headline.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="y">2026</span> Vrinda · <a href="https://github.com/vrindasaluja18">GitHub</a></span>
+    <span><a href="../">Home</a></span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/math.js"></script>
+</body>
+</html>

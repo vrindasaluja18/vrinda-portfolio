@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vrinda — measure before you model</title>
+  <meta name="description" content="Vrinda. I measure the shape of a time series before I model it: delay embedding, Koopman spectra, information-theoretic floors, and the memory a sequence model actually needs. Everything on CPU, in 8 GB.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><b>V</b>rinda</a>
+      <nav class="nav">
+        <a href="projects/">Projects</a>
+        <a href="essays/">Essays</a>
+        <a href="reading/">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="kicker">ML research · 8 GB of RAM</p>
+      <h1>I measure the shape of a time series before I model it.</h1>
+      <p class="lede">
+        Most modelling starts from a label — “Markov”, “low-rank”, “Euclidean” — and picks
+        a model family from it. I do the opposite: measure the data’s invariants (delay
+        dimension, Hankel rank, Koopman spectrum, canonical correlations, Betti numbers,
+        power spectrum) and let them choose the smallest model that can represent it.
+      </p>
+      <p class="sub">
+        Everything runs on a laptop CPU in about 8&nbsp;GB. Nothing is trained unless it has to be.
+        Every result carries the caveat next to it.
+      </p>
+    </section>
+
+    <section class="wrap" aria-label="Delay embedding, animated">
+      <h2><span class="num">00</span>What “shape” means, in one animation</h2>
+      <div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;">
+        <svg viewBox="0 0 720 240" width="100%" role="img"
+             aria-label="One scalar time series unfolds into a loop in delay space"
+             xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <line x1="40" y1="120" x2="330" y2="120" stroke="#eef1f5"/>
+          <line x1="40" y1="70" x2="40" y2="180" stroke="#eef1f5"/>
+          <text x="24" y="28" font-family="ui-monospace,monospace" font-size="12" fill="#5b6672">x(t)</text>
+          <path id="ts" d="M40,120 C70,60 100,180 130,120 S190,60 220,120 S280,180 320,108"
+                fill="none" stroke="#2b6a6a" stroke-width="2"/>
+          <circle r="5.5" fill="#b4553a">
+            <animateMotion dur="8s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#ts" xlink:href="#ts"/>
+            </animateMotion>
+          </circle>
+
+          <text x="410" y="28" font-family="ui-monospace,monospace" font-size="12" fill="#5b6672">(x(t), x(t−τ))</text>
+          <path d="M540,50 A70,70 0 1,1 539,50" fill="none" stroke="#eef1f5" stroke-width="8"/>
+          <path id="loop" d="M540,50 A70,70 0 1,1 539,50" fill="none" stroke="#2b6a6a" stroke-width="2"/>
+          <circle r="5.5" fill="#b4553a">
+            <animateMotion dur="8s" repeatCount="indefinite">
+              <mpath href="#loop" xlink:href="#loop"/>
+            </animateMotion>
+          </circle>
+
+          <text x="40" y="205" font-family="ui-monospace,monospace" font-size="11" fill="#5b6672">one scalar channel</text>
+          <text x="470" y="205" font-family="ui-monospace,monospace" font-size="11" fill="#5b6672">the attractor it lives on</text>
+          <line x1="360" y1="120" x2="395" y2="120" stroke="#b4553a" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+      <p class="sub" style="margin-top:12px;">
+        A single scalar series is a shadow of a higher-dimensional state. Stack its lags and the
+        shadow becomes a loop — the shape the model class has to be able to represent. Measuring
+        that shape first is what <a href="projects/#eidos">eidos</a> does.
+      </p>
+    </section>
+
+    <section class="wrap">
+      <h2><span class="num">01</span>Selected work</h2>
+      <div class="cards two">
+        <a class="card" href="projects/photon-ring.html">
+          <h3>photon-ring-integrators</h3>
+          <p>Ray-trace the map, not the photons: ray differentials, caustic folds, and a falsified symplectic hypothesis for black-hole images.</p>
+        </a>
+        <a class="card" href="projects/#eidos">
+          <h3>eidos</h3>
+          <p>Measure a time series’ invariants, then name the least-structured model class that can represent it. No training, no GPU.</p>
+        </a>
+        <a class="card" href="projects/spectral-floor.html">
+          <h3>spectral-floor</h3>
+          <p>How fast must a world model look? An information-theoretic floor on temporal sampling, from the power spectrum alone.</p>
+        </a>
+        <a class="card" href="projects/#credence">
+          <h3>credence</h3>
+          <p>In a POMDP, does the <em>kind</em> of memory decide how faithfully a sequence model stores the belief?</p>
+        </a>
+        <a class="card" href="projects/#luna">
+          <h3>luna</h3>
+          <p>CPU SLAM, mapping, Morse-topology planning and MPC in C++17 — Eigen as the only dependency, ~10&nbsp;MB resident.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2><span class="num">02</span>The idea in one line</h2>
+      <blockquote>
+        The shape tells you the model class. You don’t guess. You compute. Then you build.
+      </blockquote>
+      <p class="sub">
+        This is the thread through <a href="projects/#eidos">eidos</a>,
+        <a href="projects/spectral-floor.html">spectral-floor</a>,
+        <a href="projects/#credence">credence</a>, and
+        <a href="projects/#vpden">vpden</a>:
+        measure what the data requires, then give it a model whose structure cannot break that requirement.
+      </p>
+    </section>
+
+    <section class="wrap">
+      <h2><span class="num">03</span>Everything</h2>
+      <ul class="plain">
+        <li><span class="name">photon-ring-integrators</span> — <span class="desc">black-hole images as one map; folds and ray differentials</span></li>
+        <li><span class="name">eidos</span> — <span class="desc">invariants → model-class recommendation</span></li>
+        <li><span class="name">spectral-floor</span> — <span class="desc">Kolmogorov–Szegő floor on sampling rate</span></li>
+        <li><span class="name">credence</span> — <span class="desc">belief states and memory kinds in POMDPs</span></li>
+        <li><span class="name">vpden</span> — <span class="desc">volume-preserving layers and the Markov property</span></li>
+        <li><span class="name">homeo</span> — <span class="desc">persistent homology + DMD; when encoders collapse</span></li>
+        <li><span class="name">doom_esn</span> — <span class="desc">how little memory a Doom agent needs</span></li>
+        <li><span class="name">ridge</span> — <span class="desc">a coding model in 8 GB; kernels and cost model</span></li>
+        <li><span class="name">luna</span> — <span class="desc">SLAM + topology + MPC on a CPU</span></li>
+        <li><span class="name">hack_the_brain</span> — <span class="desc">Wilson–Cowan dynamics and manifold geometry (Rust)</span></li>
+        <li><span class="name">eeg-preictal-esn</span> — <span class="desc">Takens + reservoir on one EEG channel</span></li>
+      </ul>
+      <p class="sub" style="margin-top:18px;">
+        <a href="projects/">All projects →</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="y">2026</span> Vrinda · <a href="https://github.com/vrindasaluja18">GitHub</a></span>
+    <span>Measurement first.</span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

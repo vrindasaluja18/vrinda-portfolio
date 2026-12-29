@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>photon-ring-integrators — Vrinda</title>
+  <meta name="description" content="Ray-tracing a black hole as one map instead of a million photons: ray differentials, caustic folds, and an injectivity audit for GRRT.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    figure.gif { margin: 26px 0; }
+    figure.gif img { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #0b0f14; }
+    figure.gif figcaption { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-top: 10px; }
+    figure.gif code { font-size: .82em; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><b>V</b>rinda</a>
+      <nav class="nav">
+        <a href="../projects/">Projects</a>
+        <a href="../essays/">Essays</a>
+        <a href="../reading/">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <section class="hero" style="padding-bottom:8px;">
+      <p class="kicker">Project · photon-ring-integrators</p>
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);">Ray-trace the map, not the photons.</h1>
+      <p class="lede">
+        A black-hole renderer computes one map: screen angle \(\theta \mapsto\) sky direction
+        \(\beta(\theta)\). This studies its derivative, because the derivative carries a pixel’s
+        footprint — and its sign changes are where images fold.
+      </p>
+      <p class="sub">Units \(G=c=M=1\): horizon \(r=2\), photon sphere \(r=3\), shadow edge \(b_c = 3\sqrt{3} = 5.19615\).</p>
+    </section>
+
+    <figure class="gif">
+      <img src="../assets/img/footprint.gif" alt="det J along one ray, collapsing and flipping sign at the fold">
+      <figcaption>
+        One ray at <code>b = 1.15 b_c</code>. Right panel: \(\det J\), the area of the pixel’s
+        footprint on the sky. It starts at 1, collapses through zero where the ray grazes the
+        photon sphere, flips sign, and leaves magnified by four orders of magnitude. The colour
+        change is the fold — the ray crossed onto the other sheet of the image.
+      </figcaption>
+    </figure>
+
+    <h2>Two things called “caustic”</h2>
+    <table>
+      <thead><tr><th>what</th><th>mathematics</th><th>det J</th><th>where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>crease</strong> (fold)</td><td>the map is singular</td><td>→ 0, changes sign</td><td>shadow edge</td></tr>
+        <tr><td><strong>sheet</strong> (cover)</td><td>many-to-one, locally fine</td><td>finite</td><td>photon ring, n = 0,1,2,…</td></tr>
+      </tbody>
+    </table>
+    <p>
+      A fold detector sees the first and is blind to the second. That distinction is inherited
+      from <a href="https://github.com/teerthsharma/caustic">teerthsharma/caustic</a>; the
+      project’s job is to keep them apart and measure both.
+    </p>
+
+    <figure class="gif">
+      <img src="../assets/img/folds.gif" alt="folds accumulating as one ray approaches the critical curve">
+      <figcaption>
+        Walking one ray toward the critical curve. The deflection diverges logarithmically, so
+        the ray winds more and \(\det J\) changes sign more often. The folds do not stop; they
+        accumulate like \(\log 1/(b-b_c)\).
+      </figcaption>
+    </figure>
+
+    <h2>What was found (including the negative result)</h2>
+    <ul>
+      <li><strong>Integrator convergence is textbook:</strong> observed orders RK4 4.16, velocity Verlet 1.92, Yoshida-4 3.87.</li>
+      <li><strong>Symplectic conserves the constants at roundoff;</strong> RK4 does not (at \(b=5.3\), \(|dE|\): RK4 1.1e-3 vs Verlet 1.0e-13).</li>
+      <li><strong>…and it buys nothing measurable for the image.</strong> The week-1 hypothesis — “symplectic conserves image flux where RK4 leaks it” — is <em>falsified</em> by every metric, and it is recorded rather than dropped.</li>
+      <li><strong>The lens duplicates, it does not lose:</strong> the collision audit shows the lensed camera stays resolved past one-texel-per-pixel, i.e. it spreads the image.</li>
+    </ul>
+
+    <figure class="gif">
+      <img src="../assets/img/audit.png" alt="compression across the screen: free vs lensed">
+      <figcaption>Collision audit across the screen, with free space as the calibration mark.</figcaption>
+    </figure>
+
+    <h2>The trap that cost a day</h2>
+    <p>
+      The force is \(a = -3 h^2 x / r^5\) with \(h = |x \times v|\) conserved — <em>per ray</em>.
+      A naive linearisation treats \(h\) as constant and drops \(dh\). Near the hole the tangent
+      map then disagrees with finite differences by a factor of <strong>2.8</strong>
+      (\(\det J\) at \(b=20\): −343.62 vs −102.53). Including \(dh\) brings them together to \(4\times10^{-5}\).
+    </p>
+
+    <h2>Reproduce</h2>
+    <pre><code>pip install -r requirements.txt
+PYTHONPATH=src python -m prt.bench        # the six tables
+python -m pytest -q                       # 22 passed
+PYTHONPATH=src python scripts/figures.py  # the animations</code></pre>
+
+    <p style="margin-top:30px;">
+      <a href="https://github.com/vrindasaluja18/photon-ring-integrators">Repository and docs →</a>
+    </p>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="y">2026</span> Vrinda</span>
+    <span><a href="../projects/">← Projects</a></span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/math.js"></script>
+</body>
+</html>
